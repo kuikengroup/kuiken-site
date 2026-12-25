@@ -1,18 +1,23 @@
+import Link from "next/link";
 import Image from "next/image";
 import AnimatedButton from "./AnimatedButton";
 import BackgroundGlow from "./BackgroundGlow";
 import Reveal from "./Reveal";
 
-const capabilities = ["Brand Strategy", "Digital Marketing", "Web Design"];
+const capabilities = [
+  ["Brand Strategy", "brand-strategy"],
+  ["Digital Marketing", "digital-marketing"],
+  ["Web Design", "web-design"],
+];
 
 export default function Hero() {
   return (
-    <section className="hero-grid relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28">
+    <section className="hero-grid relative isolate flex items-center overflow-hidden pt-28">
       <BackgroundGlow className="-left-40 top-20 h-[34rem] w-[34rem]" />
       <BackgroundGlow className="-right-32 bottom-0 h-[30rem] w-[30rem] opacity-60" />
       <div aria-hidden="true" className="grain-overlay absolute inset-0 opacity-[0.17]" />
 
-      <div className="relative mx-auto grid w-full max-w-[90rem] gap-16 px-6 py-16 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:px-12 lg:py-24">
+      <div className="relative mx-auto grid w-full max-w-[90rem] gap-12 px-6 py-12 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:px-12 lg:py-20">
         <div className="relative z-10 max-w-4xl">
           <Reveal>
             <div className="mb-7 flex items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-bronze sm:text-[11px]">
@@ -29,7 +34,7 @@ export default function Hero() {
 
           <Reveal stagger={2}>
             <p className="mt-9 max-w-xl text-sm leading-7 text-ink/72 sm:text-base sm:leading-8 lg:text-lg">
-              Kuiken Group combines strategy, design, and digital execution to help ambitious businesses look sharper, communicate clearly, and turn attention into measurable growth.
+              We help growing businesses explain what they do, reach the right customers, and turn website visits into inquiries.
             </p>
           </Reveal>
 
@@ -38,25 +43,25 @@ export default function Hero() {
               <AnimatedButton href="/contact">
                 Start a Conversation
               </AnimatedButton>
-              <AnimatedButton href="#services" variant="secondary">
+              <AnimatedButton href="/services" variant="secondary">
                 Explore Services
               </AnimatedButton>
             </div>
           </Reveal>
 
           <Reveal stagger={4}>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/10 pt-6">
-              {capabilities.map((capability) => (
-                <div key={capability} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-ink/72">
+            <nav id="services" aria-label="Featured services" className="mt-9 flex flex-wrap gap-x-6 gap-y-4 border-t border-ink/10 pt-6">
+              {capabilities.map(([label, slug]) => (
+                <Link key={slug} href={`/services#${slug}`} className="premium-focus flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-ink/75 hover:text-bronze">
                   <span className="h-1 w-1 rounded-full bg-gold" />
-                  {capability}
-                </div>
+                  {label}
+                </Link>
               ))}
-            </div>
+            </nav>
           </Reveal>
         </div>
 
-        <Reveal stagger={3} className="relative lg:pl-4">
+        <Reveal stagger={3} className="relative hidden lg:block lg:pl-4">
           <div className="hero-visual relative mx-auto max-w-[42rem]">
             <div className="absolute -inset-8 rounded-full bg-gold/8 blur-3xl" />
 
@@ -121,11 +126,6 @@ export default function Hero() {
             </div>
           </div>
         </Reveal>
-      </div>
-
-      <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[9px] uppercase tracking-[0.26em] text-ink/72 lg:flex">
-        <span className="scroll-line h-10 w-px bg-gradient-to-b from-gold to-transparent" />
-        Scroll to explore
       </div>
     </section>
   );

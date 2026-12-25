@@ -1,3 +1,4 @@
+import { contactEmail } from "./contact/address";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -74,7 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>
                 <div className="section-label">Contact</div>
                 <div className="mt-5 grid gap-3 text-sm text-ink/72">
-                  <a href="mailto:contact@kuikengroup.com" className="hover:text-bronze">contact@kuikengroup.com</a>
+                  <a href={`mailto:${contactEmail}`} className="hover:text-bronze">{contactEmail}</a>
                   <a href="tel:+17125412550" className="hover:text-bronze">712.541.2550</a>
                   <span>Brady Kuiken · Founder &amp; Principal</span>
                 </div>

@@ -1,5 +1,6 @@
 "use server";
 
+import { contactEmail } from "./address";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { resendDelivery } from "./delivery/resend";
@@ -45,7 +46,7 @@ export async function submitInquiry(
     return {
       status: "error",
       message:
-        "Your inquiry could not be sent right now. Your entries are still here—please try again or email contact@kuikengroup.com.",
+        `Your inquiry could not be sent right now. Your entries are still here—please try again or email ${contactEmail}.`,
     };
   }
 

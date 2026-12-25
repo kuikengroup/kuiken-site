@@ -84,14 +84,14 @@ The Worker configuration is in `wrangler.jsonc`. It uses:
 
 ### Contact form and Resend
 
-Project inquiries are validated on the server and delivered through Resend. Copy
+Project inquiries go to `contact@kuikengroup.com` through Resend. The form and
+public contact links share the address in `app/contact/address.ts`. Copy
 `.env.example` to `.env.local` for local Next.js development and replace every
 placeholder. Never commit the completed file.
 
 | Variable | Purpose | Production value |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Server-only Resend credential | API key created in Resend |
-| `CONTACT_TO_EMAIL` | Inquiry destination | `contact@kuikengroup.com` |
 | `CONTACT_FROM_EMAIL` | Verified sender | `website@kuikengroup.com` |
 
 None of these variables may use the `NEXT_PUBLIC_` prefix.
@@ -100,7 +100,6 @@ To configure the production Worker from the repository root:
 
 ```bash
 npx wrangler secret put RESEND_API_KEY
-npx wrangler secret put CONTACT_TO_EMAIL
 npx wrangler secret put CONTACT_FROM_EMAIL
 ```
 

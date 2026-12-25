@@ -1,3 +1,4 @@
+import { contactEmail } from "./address";
 import type { Metadata } from "next";
 import AnimatedButton from "../components/AnimatedButton";
 import Container from "../components/layout/Container";
@@ -90,8 +91,8 @@ export default function ContactPage() {
                   <div>
                     <dt className="case-meta-label">Email</dt>
                     <dd>
-                      <a href="mailto:contact@kuikengroup.com" className="text-ink/78 hover:text-bronze">
-                        contact@kuikengroup.com
+                      <a href={`mailto:${contactEmail}`} className="text-ink/78 hover:text-bronze">
+                        {contactEmail}
                       </a>
                     </dd>
                   </div>
