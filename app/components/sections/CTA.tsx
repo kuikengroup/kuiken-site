@@ -3,6 +3,7 @@ import ConversionCTA from "./ConversionCTA";
 export default function CTA() {
   return (
     <ConversionCTA
+      compact
       id="contact"
       eyebrow="Start a conversation"
       title="Your business already has value. Let’s make sure the brand communicates it."

@@ -40,25 +40,25 @@ const faqs = [
 export default function ContactPage() {
   return (
     <div className="min-h-screen overflow-clip bg-canvas text-ink">
-      <section className="relative isolate overflow-hidden border-b border-ink/10 pt-36 sm:pt-44 lg:pt-52">
+      <section className="relative isolate overflow-hidden border-b border-ink/10 pt-32 lg:pt-36">
         <div className="absolute -right-48 top-20 h-[36rem] w-[36rem] rounded-full bg-gold/9 blur-[120px]" />
-        <Container className="relative pb-24 sm:pb-32 lg:pb-40">
+        <Container className="relative pb-10 lg:pb-14">
           <Reveal>
             <div className="section-label">Start a conversation</div>
           </Reveal>
           <Reveal stagger={1}>
-            <h1 className="mt-8 max-w-[82rem] text-balance text-[clamp(4.25rem,9.5vw,10rem)] font-semibold leading-[0.82] tracking-[-0.078em]">
+            <h1 className="mt-5 max-w-5xl text-balance text-[clamp(2.5rem,5.8vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
               Let&apos;s make the next move count.
             </h1>
           </Reveal>
-          <div className="mt-14 grid gap-10 border-t border-ink/10 pt-8 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="mt-7 grid gap-4 border-t border-ink/10 pt-5 lg:grid-cols-[0.7fr_1.3fr]">
             <Reveal stagger={2}>
               <p className="text-[10px] uppercase tracking-[0.24em] text-ink/72">
                 Strategy · Identity · Digital · Growth
               </p>
             </Reveal>
             <Reveal stagger={3}>
-              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-ink/74 sm:text-2xl lg:text-3xl">
+              <p className="max-w-3xl text-balance text-base leading-relaxed text-ink/75 lg:text-lg">
                 Tell us where the business is going, what is getting in the way, and what you want the work to change.
               </p>
             </Reveal>
@@ -66,19 +66,19 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="py-24 sm:py-32 lg:py-44">
+      <section className="py-12 lg:py-16">
         <Container>
-          <div className="grid gap-16 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24">
+          <div className="grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12">
             <Reveal>
               <aside className="lg:sticky lg:top-32 lg:self-start">
                 <div className="section-label">Project inquiry</div>
-                <h2 className="mt-6 max-w-lg text-balance text-[clamp(2.8rem,4.7vw,5rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+                <h2 className="mt-4 max-w-lg section-title">
                   A focused first step.
                 </h2>
-                <p className="mt-7 max-w-md text-sm leading-7 text-ink/72">
+                <p className="mt-4 max-w-md text-sm leading-7 text-ink/72">
                   The details below help us understand the opportunity before we speak. If a live conversation is more useful, you can schedule one directly.
                 </p>
-                <div className="mt-9">
+                <div className="mt-5">
                   <AnimatedButton
                     href="https://cal.com/kuikengroup/initial-conversation"
                     external
@@ -87,7 +87,7 @@ export default function ContactPage() {
                     Schedule a Conversation
                   </AnimatedButton>
                 </div>
-                <dl className="mt-12 grid gap-7 border-t border-ink/10 pt-8 text-sm">
+                <dl className="mt-6 grid gap-4 border-t border-ink/10 pt-5 text-sm">
                   <div>
                     <dt className="case-meta-label">Email</dt>
                     <dd>
@@ -113,7 +113,7 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal stagger={1}>
-              <div className="relative isolate rounded-[2rem] border border-ink/10 bg-surface p-6 sm:p-9 lg:p-12">
+              <div className="relative isolate rounded-[2rem] border border-ink/10 bg-surface p-5 sm:p-7 lg:p-8">
                 <GoldBorder strong />
                 <InquiryForm />
               </div>
@@ -122,13 +122,13 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="border-y border-ink/10 bg-surface py-24 sm:py-32 lg:py-44">
+      <section className="border-y border-ink/10 bg-surface py-12 lg:py-16">
         <Container>
-          <div className="grid gap-16 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24">
+          <div className="grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12">
             <Reveal>
               <div>
                 <div className="section-label">Before we begin</div>
-                <h2 className="mt-6 text-balance text-[clamp(3rem,5.5vw,6rem)] font-semibold leading-[0.92] tracking-[-0.065em]">
+                <h2 className="mt-4 section-title">
                   A few useful answers.
                 </h2>
               </div>
@@ -136,8 +136,8 @@ export default function ContactPage() {
             <div className="border-t border-ink/10">
               {faqs.map(([question, answer], index) => (
                 <Reveal key={question} stagger={index}>
-                  <details className="group border-b border-ink/10 py-7">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold tracking-[-0.025em] sm:text-xl">
+                  <details className="group border-b border-ink/10 py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold tracking-[-0.025em]">
                       <span>{question}</span>
                       <span aria-hidden="true" className="motion-ui text-bronze group-open:rotate-45">
                         +

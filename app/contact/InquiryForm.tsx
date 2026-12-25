@@ -60,12 +60,12 @@ export default function InquiryForm() {
   };
 
   const inputClass =
-    "motion-ui w-full rounded-2xl border border-ink/14 bg-surface px-5 py-4 text-base text-ink outline-none placeholder:text-ink/72 hover:border-ink/25 focus:border-bronze";
+    "motion-ui w-full rounded-2xl border border-ink/14 bg-surface px-4 py-3 text-base text-ink outline-none placeholder:text-ink/72 hover:border-ink/25 focus:border-bronze";
   const labelClass =
     "mb-3 block text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/74";
 
   return (
-    <form action={formAction} noValidate className="grid gap-8">
+    <form action={formAction} noValidate className="grid gap-5">
       <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -80,7 +80,7 @@ export default function InquiryForm() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
             Name <span aria-hidden="true" className="text-bronze">*</span>
@@ -119,7 +119,7 @@ export default function InquiryForm() {
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className={labelClass}>
             Email <span aria-hidden="true" className="text-bronze">*</span>
@@ -165,13 +165,13 @@ export default function InquiryForm() {
         <legend className={labelClass}>
           Services interested in <span aria-hidden="true" className="text-bronze">*</span>
         </legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           {serviceOptions.map((service) => {
             const checked = values.services.includes(service);
             return (
               <label
                 key={service}
-                className={`motion-ui flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-4 text-sm ${
+                className={`motion-ui flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm ${
                   checked
                     ? "border-gold/65 bg-gold/8 text-ink"
                     : "border-ink/12 bg-surface text-ink/72 hover:border-ink/25"
@@ -193,7 +193,7 @@ export default function InquiryForm() {
         <FieldError field="services" errors={state.fieldErrors} />
       </fieldset>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="budget" className={labelClass}>
             Estimated budget <span className="normal-case tracking-normal text-ink/72">(optional)</span>
@@ -251,13 +251,13 @@ export default function InquiryForm() {
           required
           minLength={30}
           maxLength={4000}
-          rows={8}
+          rows={5}
           value={values.description}
           onChange={(event) => updateValue("description", event.target.value)}
           aria-invalid={Boolean(state.fieldErrors?.description)}
           aria-describedby="description-note description-error"
           placeholder="What are you building, what feels stuck, and what would a successful outcome look like?"
-          className={`${inputClass} min-h-52 resize-y leading-7`}
+          className={`${inputClass} min-h-32 resize-y leading-7`}
         />
         <div className="mt-2 flex items-start justify-between gap-4">
           <p id="description-note" className="text-xs leading-5 text-ink/72">
@@ -270,7 +270,7 @@ export default function InquiryForm() {
         <FieldError field="description" errors={state.fieldErrors} />
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-ink/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-xs leading-5 text-ink/72">
           Your information is used only to respond to this inquiry.
         </p>
