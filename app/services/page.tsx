@@ -3,7 +3,6 @@ import Link from "next/link";
 import AnimatedButton from "../components/AnimatedButton";
 import Container from "../components/layout/Container";
 import Reveal from "../components/Reveal";
-import ConversionCTA from "../components/sections/ConversionCTA";
 import { createMetadata } from "../lib/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -89,21 +88,21 @@ const faqs = [
 export default function ServicesPage() {
   return (
     <div className="min-h-screen overflow-clip bg-canvas text-ink">
-      <header className="relative isolate overflow-hidden border-b border-ink/10 pt-36 sm:pt-44 lg:pt-52">
+      <header className="relative isolate overflow-hidden border-b border-ink/10 pt-32 lg:pt-36">
         <div className="absolute -right-40 top-28 h-[34rem] w-[34rem] rounded-full bg-gold/8 blur-[120px]" />
-        <Container className="relative pb-28 sm:pb-36 lg:pb-48">
+        <Container className="relative pb-10 lg:pb-14">
           <Reveal><div className="section-label">Capabilities</div></Reveal>
           <Reveal stagger={1}>
-            <h1 className="mt-8 max-w-[86rem] text-balance text-[clamp(4rem,9.5vw,10rem)] font-semibold leading-[0.81] tracking-[-0.08em]">
+            <h1 className="mt-5 max-w-5xl text-balance text-[clamp(2.5rem,5.8vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
               The right expertise, connected around one goal.
             </h1>
           </Reveal>
-          <div className="mt-16 grid gap-10 border-t border-ink/10 pt-8 lg:grid-cols-[0.65fr_1.35fr]">
+          <div className="mt-7 grid gap-4 border-t border-ink/10 pt-5 lg:grid-cols-[0.65fr_1.35fr]">
             <Reveal stagger={2}>
               <p className="text-[9px] uppercase tracking-[0.24em] text-ink/72">Position · Express · Build · Grow</p>
             </Reveal>
             <Reveal stagger={3}>
-              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-ink/72 sm:text-2xl lg:text-3xl">
+              <p className="max-w-3xl text-balance text-base leading-relaxed text-ink/72 lg:text-lg">
                 Kuiken Group combines strategy, design, development, and marketing when the work benefits from one clear point of view.
               </p>
             </Reveal>
@@ -111,15 +110,15 @@ export default function ServicesPage() {
         </Container>
       </header>
 
-      <section className="border-b border-ink/10 bg-surface py-20 sm:py-24">
+      <section className="border-b border-ink/10 bg-surface py-5 sm:py-7">
         <Container>
           <Reveal>
-            <nav aria-label="Service page sections" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <nav aria-label="Service page sections" className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <Link
                   key={service.id}
                   href={`#${service.id}`}
-                  className="premium-focus group flex min-h-14 items-center justify-between border-b border-ink/10 py-4 text-[10px] uppercase tracking-[0.18em] text-ink/74"
+                  className="premium-focus group flex min-h-11 items-center justify-between border-b border-ink/10 py-2 text-[10px] uppercase tracking-[0.18em] text-ink/74"
                 >
                   <span>{service.title}</span>
                   <span className="motion-ui text-bronze group-hover:translate-x-1">↓</span>
@@ -135,42 +134,42 @@ export default function ServicesPage() {
           <section
             key={service.id}
             id={service.id}
-            className="scroll-mt-28 border-b border-ink/10 py-24 sm:py-32 lg:py-44"
+            className="border-b border-ink/10 py-10 lg:py-14"
           >
-            <div className="grid gap-14 lg:grid-cols-[0.58fr_1.42fr]">
+            <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr] lg:gap-10">
               <Reveal>
                 <div className="lg:sticky lg:top-28 lg:self-start">
                   <div className="text-[10px] font-semibold tracking-[0.28em] text-bronze">{service.number}</div>
-                  <h2 className="mt-7 max-w-xl text-[clamp(3rem,5vw,5.75rem)] font-semibold leading-[0.88] tracking-[-0.065em]">{service.title}</h2>
-                  <div className="mt-8 hidden h-24 w-px bg-gradient-to-b from-gold/60 to-transparent lg:block" />
+                  <h2 className="mt-3 max-w-xl text-[clamp(1.875rem,3vw,2.875rem)] font-semibold leading-none tracking-[-0.065em]">{service.title}</h2>
+                  <div className="mt-5 hidden h-12 w-px bg-gradient-to-b from-gold/60 to-transparent lg:block" />
                 </div>
               </Reveal>
 
               <div>
                 <Reveal stagger={1}>
-                  <div className="border-t border-ink/10 pt-7">
+                  <div className="lg:border-t lg:border-ink/10 lg:pt-4">
                     <div className="case-meta-label">The business problem</div>
-                    <p className="max-w-3xl text-balance text-2xl leading-[1.3] tracking-[-0.03em] text-ink/82 sm:text-3xl">{service.problem}</p>
+                    <p className="max-w-3xl text-balance text-lg leading-snug tracking-[-0.02em] text-ink/82 sm:text-xl">{service.problem}</p>
                   </div>
                 </Reveal>
                 <Reveal stagger={2}>
-                  <div className="mt-14 grid gap-10 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     <div>
                       <div className="case-meta-label">What Kuiken Group does</div>
-                      <p className="text-sm leading-8 text-ink/72">{service.approach}</p>
+                      <p className="text-sm leading-6 text-ink/72">{service.approach}</p>
                     </div>
                     <div>
                       <div className="case-meta-label">Intended outcome</div>
-                      <p className="text-sm leading-8 text-ink/72">{service.outcome}</p>
+                      <p className="text-sm leading-6 text-ink/72">{service.outcome}</p>
                     </div>
                   </div>
                 </Reveal>
                 <Reveal stagger={3}>
-                  <div className="mt-14">
+                  <div className="mt-6">
                     <div className="case-meta-label">Typical deliverables</div>
-                    <ul className="mt-5 grid sm:grid-cols-2">
+                    <ul className="mt-2 grid sm:grid-cols-2">
                       {service.deliverables.map((deliverable, deliverableIndex) => (
-                        <li key={deliverable} className="flex min-h-14 items-center gap-4 border-b border-ink/10 py-4 text-sm text-ink/72 sm:odd:mr-6 sm:even:ml-6">
+                        <li key={deliverable} className="flex min-h-11 items-center gap-4 border-b border-ink/10 py-2 text-sm text-ink/72 sm:odd:mr-6 sm:even:ml-6">
                           <span className="text-[9px] text-bronze">{String(deliverableIndex + 1).padStart(2, "0")}</span>
                           {deliverable}
                         </li>
@@ -184,25 +183,25 @@ export default function ServicesPage() {
         ))}
       </Container>
 
-      <section className="border-y border-ink/10 bg-surface py-28 sm:py-36 lg:py-48">
+      <section className="border-y border-ink/10 bg-surface py-12 lg:py-16">
         <Container>
           <Reveal>
-            <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
+            <div className="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
               <div>
                 <div className="section-label">How services combine</div>
                 <p className="mt-6 max-w-sm text-sm leading-7 text-ink/72">The scope follows the business constraint. These are common combinations, not fixed packages.</p>
               </div>
-              <h2 className="text-balance text-[clamp(3rem,6.5vw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.065em]">One problem may cross several disciplines.</h2>
+              <h2 className="text-balance text-[clamp(2rem,3.6vw,3.5rem)] font-semibold leading-none tracking-[-0.065em]">One problem may cross several disciplines.</h2>
             </div>
           </Reveal>
-          <div className="mt-20 grid gap-px overflow-hidden rounded-[2rem] border border-ink/10 bg-ink/10 md:grid-cols-2 lg:mt-28">
+          <div className="mt-8 grid gap-px overflow-hidden rounded-[2rem] border border-ink/10 bg-ink/10 md:grid-cols-2">
             {combinations.map(([label, title, copy], index) => (
               <Reveal key={label} stagger={index} className="h-full">
-                <article className="flex h-full min-h-80 flex-col bg-surface p-8 sm:p-10">
+                <article className="flex h-full flex-col bg-surface p-6 sm:p-7">
                   <span className="text-[9px] uppercase tracking-[0.24em] text-bronze">{label}</span>
-                  <div className="mt-auto pt-20">
-                    <h3 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">{title}</h3>
-                    <p className="mt-4 max-w-md text-sm leading-7 text-ink/72">{copy}</p>
+                  <div className="mt-4">
+                    <h3 className="text-xl font-semibold tracking-[-0.035em] sm:text-2xl">{title}</h3>
+                    <p className="mt-2 max-w-md text-sm leading-7 text-ink/72">{copy}</p>
                   </div>
                 </article>
               </Reveal>
@@ -211,12 +210,12 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="py-28 sm:py-36 lg:py-48">
-        <Container className="grid gap-16 lg:grid-cols-[0.78fr_1.22fr]">
+      <section className="py-12 lg:py-16">
+        <Container className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
           <Reveal>
             <div>
               <div className="section-label">Best suited for</div>
-              <h2 className="mt-7 max-w-3xl text-balance text-[clamp(3rem,5.6vw,5.75rem)] font-semibold leading-[0.91] tracking-[-0.063em]">Businesses with something real to build on.</h2>
+              <h2 className="mt-4 max-w-3xl text-balance text-[clamp(2rem,3.6vw,3.5rem)] font-semibold leading-none tracking-[-0.063em]">Businesses with something real to build on.</h2>
             </div>
           </Reveal>
           <Reveal stagger={1}>
@@ -227,7 +226,7 @@ export default function ServicesPage() {
                 ["A disconnected system", "Brand, website, and marketing are moving in different directions without a clear organizing idea."],
                 ["A need for direct leadership", "The work needs an accountable creative partner—not another layer between the decision and the execution."],
               ].map(([title, copy], index) => (
-                <div key={title} className="grid gap-5 border-b border-ink/10 py-8 sm:grid-cols-[0.16fr_0.6fr_1fr] sm:items-start">
+                <div key={title} className="grid gap-3 border-b border-ink/10 py-5 sm:grid-cols-[0.16fr_0.6fr_1fr] sm:items-start">
                   <span className="text-[9px] text-bronze">0{index + 1}</span>
                   <h3 className="text-xl font-semibold tracking-[-0.035em]">{title}</h3>
                   <p className="text-sm leading-7 text-ink/72">{copy}</p>
@@ -238,59 +237,12 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="border-y border-ink/10 bg-surface py-28 sm:py-36 lg:py-48">
-        <Container className="grid gap-16 lg:grid-cols-[0.62fr_1.38fr]">
-          <Reveal>
-            <div>
-              <div className="section-label">Working model</div>
-              <p className="mt-6 max-w-sm text-sm leading-7 text-ink/72">Direct access, clear accountability, and specialist support only when the work calls for it.</p>
-            </div>
-          </Reveal>
-          <Reveal stagger={1}>
-            <div>
-              <h2 className="max-w-5xl text-balance text-[clamp(3.25rem,6.4vw,6.75rem)] font-semibold leading-[0.89] tracking-[-0.067em]">Principal-led from the first question to the final review.</h2>
-              <p className="mt-9 max-w-2xl text-base leading-8 text-ink/72">
-                Clients work directly with Brady Kuiken throughout the engagement. Strategy, creative direction, and communication stay close to the person accountable for the result. When specialized production support is useful, it is brought into a clear system rather than added as unnecessary agency overhead.
-              </p>
-              <AnimatedButton href="/work" variant="secondary" className="mt-10">View Work</AnimatedButton>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="process" className="scroll-mt-28 py-28 sm:py-36 lg:py-48">
-        <Container>
-          <Reveal>
-            <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
-              <div className="section-label">Process overview</div>
-              <h2 className="text-balance text-[clamp(3rem,6.5vw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.065em]">Clarity before production.</h2>
-            </div>
-          </Reveal>
-          <div className="mt-20 border-t border-ink/10 lg:mt-28">
-            {[
-              ["01", "Discover", "Understand the business goal, audience, constraints, and the perception the work needs to create."],
-              ["02", "Define", "Align the position, message, scope, and creative direction before expensive execution begins."],
-              ["03", "Design", "Build the identity, experience, campaign, or system with deliberate review points."],
-              ["04", "Deliver", "Launch cleanly, document what matters, and identify the next useful refinement."],
-            ].map(([number, title, copy]) => (
-              <Reveal key={title}>
-                <article className="grid gap-6 border-b border-ink/10 py-9 sm:py-11 lg:grid-cols-[0.2fr_0.7fr_1.1fr] lg:items-center">
-                  <span className="text-[10px] tracking-[0.25em] text-bronze">{number}</span>
-                  <h3 className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">{title}</h3>
-                  <p className="max-w-xl text-sm leading-7 text-ink/72 lg:justify-self-end">{copy}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-ink/10 bg-surface py-28 sm:py-36 lg:py-48">
-        <Container className="grid gap-16 lg:grid-cols-[0.62fr_1.38fr]">
+      <section className="border-t border-ink/10 bg-surface py-12 lg:py-16">
+        <Container className="grid gap-8 lg:grid-cols-[0.62fr_1.38fr]">
           <Reveal>
             <div>
               <div className="section-label">Frequently asked</div>
-              <h2 className="mt-7 max-w-md text-balance text-4xl font-semibold leading-[0.95] tracking-[-0.05em]">
+              <h2 className="mt-4 max-w-md text-balance text-3xl font-semibold leading-[0.95] tracking-[-0.05em]">
                 Questions before we begin.
               </h2>
               <p className="mt-6 max-w-sm text-sm leading-7 text-ink/72">Useful answers before the first conversation.</p>
@@ -300,11 +252,11 @@ export default function ServicesPage() {
             <div className="border-t border-ink/10">
               {faqs.map(([question, answer]) => (
                 <details key={question} className="group border-b border-ink/10">
-                  <summary className="premium-focus flex min-h-20 cursor-pointer list-none items-center justify-between gap-8 py-6 text-lg font-semibold tracking-[-0.025em] marker:content-none">
+                  <summary className="premium-focus flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-semibold tracking-[-0.025em] marker:content-none">
                     {question}
                     <span aria-hidden="true" className="motion-ui text-bronze group-open:rotate-45">+</span>
                   </summary>
-                  <p className="max-w-2xl pb-7 pr-10 text-sm leading-8 text-ink/72">{answer}</p>
+                  <p className="max-w-2xl pb-7 pr-10 text-sm leading-6 text-ink/72">{answer}</p>
                 </details>
               ))}
             </div>
@@ -312,11 +264,13 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <ConversionCTA
-        eyebrow="Start with the constraint"
-        title="You do not need to know which service to ask for."
-        copy="Describe what feels unclear, outdated, disconnected, or harder to grow than it should be. The right scope can follow from there."
-      />
+      <Container className="flex flex-wrap items-center justify-between gap-6 py-12 lg:py-16">
+        <h2 className="text-3xl font-semibold tracking-[-0.045em]">Unsure which service fits?</h2>
+        <div className="flex flex-wrap gap-3">
+          <AnimatedButton href="/process" variant="secondary">Our process</AnimatedButton>
+          <AnimatedButton href="/contact">Start a conversation</AnimatedButton>
+        </div>
+      </Container>
     </div>
   );
 }

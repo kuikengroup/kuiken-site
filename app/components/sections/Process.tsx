@@ -1,44 +1,31 @@
 import Container from "../layout/Container";
 import Reveal from "../Reveal";
+
 const steps = [
-  ["01", "Discover", "We listen closely, study the category, and identify the business problem behind the design brief.", "Listen"],
-  ["02", "Define", "We sharpen the position, audience, offer, and message until the opportunity feels unmistakably clear.", "Focus"],
-  ["03", "Design", "We turn the strategy into an identity and digital experience where every detail supports the same idea.", "Create"],
-  ["04", "Deliver", "We launch a considered system, measure what matters, and leave the business ready to keep moving.", "Grow"],
+  ["Discover", "We talk through your goals, customers, and current marketing. Together we identify the problem the project needs to solve.", "Project brief"],
+  ["Define", "We agree on the audience, message, scope, and how to judge the result. You review the direction before design begins.", "Creative direction"],
+  ["Design", "We develop the identity, website, or campaign. You review the work at agreed milestones so we can refine it together.", "Design review"],
+  ["Deliver", "We check the final details, launch the work, and walk you through the files or tools you’ll use. We agree on what to measure next.", "Launch and handoff"],
 ];
 
 export default function Process() {
   return (
-    <section id="approach" className="process-section border-b border-ink/10 bg-surface py-28 sm:py-36 lg:py-52">
+    <section aria-label="Project stages" className="border-y border-ink/10 bg-surface py-5 lg:py-8">
       <Container>
-        <Reveal>
-          <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr]">
-            <div className="section-label">The Kuiken method</div>
-            <div>
-              <h2 className="max-w-5xl text-balance text-[clamp(3.25rem,6.7vw,7rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-ink">
-                Clarity first.<br />Then everything else.
-              </h2>
-              <p className="mt-8 max-w-xl text-sm leading-7 text-ink/72 sm:text-base sm:leading-8">
-                A deliberately lean process that turns ambition into a focused brand system people can understand and trust.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-24 border-t border-ink/12 lg:mt-36">
-          {steps.map(([number, title, copy, verb], index) => (
-            <Reveal key={title} stagger={index}>
-              <article className="process-story group grid gap-8 border-b border-ink/12 py-12 sm:py-16 lg:grid-cols-[0.25fr_0.75fr_0.75fr_0.25fr] lg:items-center">
-                <span className="text-[10px] font-semibold tracking-[0.28em] text-bronze">{number}</span>
-                <h3 className="text-[clamp(3rem,6vw,6.5rem)] font-semibold leading-[0.85] tracking-[-0.065em] text-ink">{title}</h3>
-                <p className="max-w-md text-sm leading-7 text-ink/72 lg:justify-self-end">{copy}</p>
-                <div className="process-verb hidden text-right text-[9px] uppercase tracking-[0.25em] text-ink/72 lg:block">
-                  {verb}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        {steps.map(([title, copy, milestone], index) => (
+          <Reveal key={title} stagger={index}>
+            <article className="process-story grid gap-4 border-b border-ink/12 py-7 md:grid-cols-[1fr_2fr] md:items-center md:gap-8 lg:py-9">
+              <div className="flex items-center gap-5">
+                <span className="text-xs font-semibold tracking-[0.2em] text-bronze">0{index + 1}</span>
+                <h2 className="text-3xl font-semibold tracking-[-0.045em] lg:text-4xl">{title}</h2>
+              </div>
+              <div>
+                <div className="case-meta-label">{milestone}</div>
+                <p className="max-w-2xl text-base leading-7 text-ink/75">{copy}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </Container>
     </section>
   );

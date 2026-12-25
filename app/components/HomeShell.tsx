@@ -19,7 +19,7 @@ export default function HomeShell() {
             </p>
             <div className="mt-5 flex gap-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze">
               <Link href="/about" className="premium-focus">About Kuiken ↗</Link>
-              <Link href="/services#process" className="premium-focus">Our process ↗</Link>
+              <Link href="/process" className="premium-focus">Our process ↗</Link>
             </div>
           </div>
           <div id="contact">
