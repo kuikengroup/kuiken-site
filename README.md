@@ -91,7 +91,7 @@ placeholder. Never commit the completed file.
 | Variable | Purpose | Production value |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Server-only Resend credential | API key created in Resend |
-| `CONTACT_TO_EMAIL` | Inquiry destination | `brady@kuikengroup.com` |
+| `CONTACT_TO_EMAIL` | Inquiry destination | `contact@kuikengroup.com` |
 | `CONTACT_FROM_EMAIL` | Verified sender | `website@kuikengroup.com` |
 
 None of these variables may use the `NEXT_PUBLIC_` prefix.

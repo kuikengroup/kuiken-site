@@ -38,9 +38,9 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen overflow-clip bg-[#0D0D0D] text-[#E7DCC1]">
-      <section className="relative isolate overflow-hidden border-b border-[#E7DCC1]/10 pt-36 sm:pt-44 lg:pt-52">
-        <div className="absolute -right-48 top-20 h-[36rem] w-[36rem] rounded-full bg-[#C6A972]/9 blur-[120px]" />
+    <div className="min-h-screen overflow-clip bg-canvas text-ink">
+      <section className="relative isolate overflow-hidden border-b border-ink/10 pt-36 sm:pt-44 lg:pt-52">
+        <div className="absolute -right-48 top-20 h-[36rem] w-[36rem] rounded-full bg-gold/9 blur-[120px]" />
         <Container className="relative pb-24 sm:pb-32 lg:pb-40">
           <Reveal>
             <div className="section-label">Start a conversation</div>
@@ -50,14 +50,14 @@ export default function ContactPage() {
               Let&apos;s make the next move count.
             </h1>
           </Reveal>
-          <div className="mt-14 grid gap-10 border-t border-[#E7DCC1]/10 pt-8 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="mt-14 grid gap-10 border-t border-ink/10 pt-8 lg:grid-cols-[0.7fr_1.3fr]">
             <Reveal stagger={2}>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#E7DCC1]/54">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-ink/72">
                 Strategy · Identity · Digital · Growth
               </p>
             </Reveal>
             <Reveal stagger={3}>
-              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-[#E7DCC1]/68 sm:text-2xl lg:text-3xl">
+              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-ink/74 sm:text-2xl lg:text-3xl">
                 Tell us where the business is going, what is getting in the way, and what you want the work to change.
               </p>
             </Reveal>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 <h2 className="mt-6 max-w-lg text-balance text-[clamp(2.8rem,4.7vw,5rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
                   A focused first step.
                 </h2>
-                <p className="mt-7 max-w-md text-sm leading-7 text-[#E7DCC1]/60">
+                <p className="mt-7 max-w-md text-sm leading-7 text-ink/72">
                   The details below help us understand the opportunity before we speak. If a live conversation is more useful, you can schedule one directly.
                 </p>
                 <div className="mt-9">
@@ -86,33 +86,33 @@ export default function ContactPage() {
                     Schedule a Conversation
                   </AnimatedButton>
                 </div>
-                <dl className="mt-12 grid gap-7 border-t border-[#E7DCC1]/10 pt-8 text-sm">
+                <dl className="mt-12 grid gap-7 border-t border-ink/10 pt-8 text-sm">
                   <div>
                     <dt className="case-meta-label">Email</dt>
                     <dd>
-                      <a href="mailto:brady@kuikengroup.com" className="text-[#E7DCC1]/72 hover:text-[#C6A972]">
-                        brady@kuikengroup.com
+                      <a href="mailto:contact@kuikengroup.com" className="text-ink/78 hover:text-bronze">
+                        contact@kuikengroup.com
                       </a>
                     </dd>
                   </div>
                   <div>
                     <dt className="case-meta-label">Phone</dt>
                     <dd>
-                      <a href="tel:+17125417694" className="text-[#E7DCC1]/72 hover:text-[#C6A972]">
-                        712-541-7694
+                      <a href="tel:+17125412550" className="text-ink/78 hover:text-bronze">
+                        712.541.2550
                       </a>
                     </dd>
                   </div>
                   <div>
                     <dt className="case-meta-label">Based</dt>
-                    <dd className="text-[#E7DCC1]/58">Midwest · Working across markets</dd>
+                    <dd className="text-ink/72">Midwest · Working across markets</dd>
                   </div>
                 </dl>
               </aside>
             </Reveal>
 
             <Reveal stagger={1}>
-              <div className="relative isolate rounded-[2rem] border border-[#E7DCC1]/10 bg-[#111211] p-6 sm:p-9 lg:p-12">
+              <div className="relative isolate rounded-[2rem] border border-ink/10 bg-surface p-6 sm:p-9 lg:p-12">
                 <GoldBorder strong />
                 <InquiryForm />
               </div>
@@ -121,7 +121,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#E7DCC1]/10 bg-[#111211] py-24 sm:py-32 lg:py-44">
+      <section className="border-y border-ink/10 bg-surface py-24 sm:py-32 lg:py-44">
         <Container>
           <div className="grid gap-16 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24">
             <Reveal>
@@ -132,17 +132,17 @@ export default function ContactPage() {
                 </h2>
               </div>
             </Reveal>
-            <div className="border-t border-[#E7DCC1]/10">
+            <div className="border-t border-ink/10">
               {faqs.map(([question, answer], index) => (
                 <Reveal key={question} stagger={index}>
-                  <details className="group border-b border-[#E7DCC1]/10 py-7">
+                  <details className="group border-b border-ink/10 py-7">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold tracking-[-0.025em] sm:text-xl">
                       <span>{question}</span>
-                      <span aria-hidden="true" className="motion-ui text-[#C6A972] group-open:rotate-45">
+                      <span aria-hidden="true" className="motion-ui text-bronze group-open:rotate-45">
                         +
                       </span>
                     </summary>
-                    <p className="max-w-2xl pt-5 text-sm leading-7 text-[#E7DCC1]/60">{answer}</p>
+                    <p className="max-w-2xl pt-5 text-sm leading-7 text-ink/72">{answer}</p>
                   </details>
                 </Reveal>
               ))}

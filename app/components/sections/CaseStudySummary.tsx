@@ -16,11 +16,11 @@ export default function CaseStudySummary({ project }: { project: Project }) {
       <Reveal className="lg:sticky lg:top-32 lg:self-start">
         <aside aria-label="Project details">
           <div className="section-label">Project summary</div>
-          <dl className="mt-8 grid gap-7 border-t border-[#E7DCC1]/10 pt-7">
+          <dl className="mt-8 grid gap-7 border-t border-ink/10 pt-7">
             {facts.map(([label, value]) => (
               <div key={label}>
                 <dt className="case-meta-label">{label}</dt>
-                <dd className="max-w-sm text-sm leading-7 text-[#E7DCC1]/68">{value}</dd>
+                <dd className="max-w-sm text-sm leading-7 text-ink/74">{value}</dd>
               </div>
             ))}
           </dl>
@@ -35,10 +35,10 @@ export default function CaseStudySummary({ project }: { project: Project }) {
             {project.overview}
           </h2>
 
-          <div className="mt-12 grid gap-10 border-t border-[#E7DCC1]/10 pt-8 sm:grid-cols-[0.8fr_1.2fr]">
+          <div className="mt-12 grid gap-10 border-t border-ink/10 pt-8 sm:grid-cols-[0.8fr_1.2fr]">
             <div>
               <div className="case-meta-label">Overview</div>
-              <p className="text-sm leading-8 text-[#E7DCC1]/64">{project.summary}</p>
+              <p className="text-sm leading-8 text-ink/72">{project.summary}</p>
             </div>
             <div>
               <div className="case-meta-label">Deliverables</div>
@@ -46,7 +46,7 @@ export default function CaseStudySummary({ project }: { project: Project }) {
                 {project.deliverables.map((deliverable) => (
                   <li
                     key={deliverable}
-                    className="border-b border-[#E7DCC1]/10 py-3 text-sm text-[#E7DCC1]/68"
+                    className="border-b border-ink/10 py-3 text-sm text-ink/74"
                   >
                     {deliverable}
                   </li>

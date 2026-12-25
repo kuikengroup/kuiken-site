@@ -12,7 +12,7 @@ export const metadata: Metadata = createMetadata({
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen overflow-clip bg-[#0D0D0D] text-[#E7DCC1]">
+    <div className="min-h-screen overflow-clip bg-canvas text-ink">
       <Hero />
       <HomeShell />
     </div>

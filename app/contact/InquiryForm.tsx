@@ -33,7 +33,7 @@ function FieldError({
   if (!error) return null;
 
   return (
-    <p id={`${field}-error`} className="mt-2 text-xs leading-5 text-[#E6B7A9]">
+    <p id={`${field}-error`} className="mt-2 text-xs leading-5 text-[#993e30]">
       {error}
     </p>
   );
@@ -60,9 +60,9 @@ export default function InquiryForm() {
   };
 
   const inputClass =
-    "motion-ui w-full rounded-2xl border border-[#E7DCC1]/14 bg-[#171817] px-5 py-4 text-base text-[#E7DCC1] outline-none placeholder:text-[#E7DCC1]/30 hover:border-[#E7DCC1]/25 focus:border-[#C6A972]/70";
+    "motion-ui w-full rounded-2xl border border-ink/14 bg-surface px-5 py-4 text-base text-ink outline-none placeholder:text-ink/72 hover:border-ink/25 focus:border-bronze";
   const labelClass =
-    "mb-3 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E7DCC1]/68";
+    "mb-3 block text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/74";
 
   return (
     <form action={formAction} noValidate className="grid gap-8">
@@ -74,7 +74,7 @@ export default function InquiryForm() {
       {state.status === "error" && state.message ? (
         <div
           role="alert"
-          className="rounded-2xl border border-[#E6B7A9]/30 bg-[#E6B7A9]/8 px-5 py-4 text-sm leading-6 text-[#F0D3C9]"
+          className="rounded-2xl border border-[#993e30]/30 bg-[#993e30]/8 px-5 py-4 text-sm leading-6 text-[#862f22]"
         >
           {state.message}
         </div>
@@ -83,7 +83,7 @@ export default function InquiryForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
-            Name <span aria-hidden="true" className="text-[#C6A972]">*</span>
+            Name <span aria-hidden="true" className="text-bronze">*</span>
           </label>
           <input
             id="name"
@@ -101,7 +101,7 @@ export default function InquiryForm() {
         </div>
         <div>
           <label htmlFor="company" className={labelClass}>
-            Company <span aria-hidden="true" className="text-[#C6A972]">*</span>
+            Company <span aria-hidden="true" className="text-bronze">*</span>
           </label>
           <input
             id="company"
@@ -122,7 +122,7 @@ export default function InquiryForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className={labelClass}>
-            Email <span aria-hidden="true" className="text-[#C6A972]">*</span>
+            Email <span aria-hidden="true" className="text-bronze">*</span>
           </label>
           <input
             id="email"
@@ -142,7 +142,7 @@ export default function InquiryForm() {
         </div>
         <div>
           <label htmlFor="phone" className={labelClass}>
-            Phone <span className="normal-case tracking-normal text-[#E7DCC1]/38">(optional)</span>
+            Phone <span className="normal-case tracking-normal text-ink/72">(optional)</span>
           </label>
           <input
             id="phone"
@@ -163,7 +163,7 @@ export default function InquiryForm() {
 
       <fieldset>
         <legend className={labelClass}>
-          Services interested in <span aria-hidden="true" className="text-[#C6A972]">*</span>
+          Services interested in <span aria-hidden="true" className="text-bronze">*</span>
         </legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {serviceOptions.map((service) => {
@@ -173,8 +173,8 @@ export default function InquiryForm() {
                 key={service}
                 className={`motion-ui flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-4 text-sm ${
                   checked
-                    ? "border-[#C6A972]/65 bg-[#C6A972]/8 text-[#E7DCC1]"
-                    : "border-[#E7DCC1]/12 bg-[#171817] text-[#E7DCC1]/64 hover:border-[#E7DCC1]/25"
+                    ? "border-gold/65 bg-gold/8 text-ink"
+                    : "border-ink/12 bg-surface text-ink/72 hover:border-ink/25"
                 }`}
               >
                 <input
@@ -183,7 +183,7 @@ export default function InquiryForm() {
                   value={service}
                   checked={checked}
                   onChange={() => toggleService(service)}
-                  className="h-4 w-4 accent-[#C6A972]"
+                  className="h-4 w-4 accent-gold"
                 />
                 {service}
               </label>
@@ -196,7 +196,7 @@ export default function InquiryForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="budget" className={labelClass}>
-            Estimated budget <span className="normal-case tracking-normal text-[#E7DCC1]/38">(optional)</span>
+            Estimated budget <span className="normal-case tracking-normal text-ink/72">(optional)</span>
           </label>
           <select
             id="budget"
@@ -218,7 +218,7 @@ export default function InquiryForm() {
         </div>
         <div>
           <label htmlFor="timeline" className={labelClass}>
-            Project timeline <span aria-hidden="true" className="text-[#C6A972]">*</span>
+            Project timeline <span aria-hidden="true" className="text-bronze">*</span>
           </label>
           <select
             id="timeline"
@@ -243,7 +243,7 @@ export default function InquiryForm() {
 
       <div>
         <label htmlFor="description" className={labelClass}>
-          Project description <span aria-hidden="true" className="text-[#C6A972]">*</span>
+          Project description <span aria-hidden="true" className="text-bronze">*</span>
         </label>
         <textarea
           id="description"
@@ -260,24 +260,24 @@ export default function InquiryForm() {
           className={`${inputClass} min-h-52 resize-y leading-7`}
         />
         <div className="mt-2 flex items-start justify-between gap-4">
-          <p id="description-note" className="text-xs leading-5 text-[#E7DCC1]/40">
+          <p id="description-note" className="text-xs leading-5 text-ink/72">
             A useful brief helps us make the first conversation more valuable.
           </p>
-          <span className="shrink-0 text-[10px] tabular-nums text-[#E7DCC1]/35">
+          <span className="shrink-0 text-[10px] tabular-nums text-ink/72">
             {values.description.length}/4000
           </span>
         </div>
         <FieldError field="description" errors={state.fieldErrors} />
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-[#E7DCC1]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-xs leading-5 text-[#E7DCC1]/42">
+      <div className="flex flex-col gap-4 border-t border-ink/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-md text-xs leading-5 text-ink/72">
           Your information is used only to respond to this inquiry.
         </p>
         <button
           type="submit"
           disabled={pending}
-          className="gold-button motion-ui inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6A972] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D0D0D] shadow-[0_12px_35px_rgba(198,169,114,0.18)] hover:-translate-y-0.5 hover:bg-[#D3B987] disabled:cursor-wait disabled:opacity-60"
+          className="gold-button motion-ui inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink shadow-[0_12px_35px_rgba(198,169,114,0.18)] hover:-translate-y-0.5 hover:bg-[#D3B987] disabled:cursor-wait disabled:opacity-60"
         >
           <span className="relative z-10">
             {pending ? "Sending inquiry…" : "Send Inquiry"}

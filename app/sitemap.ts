@@ -19,6 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       changeFrequency: "yearly" as const,
     },
+    {
+      path: "/work/bv-accountability",
+      priority: 0.7,
+      changeFrequency: "yearly" as const,
+    },
   ];
 
   return routes.map(({ path, priority, changeFrequency }) => ({

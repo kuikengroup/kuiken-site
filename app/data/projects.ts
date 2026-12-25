@@ -1,7 +1,7 @@
 export type ProjectStatus = "published" | "in-progress";
 
 export type Project = {
-  slug: "lawn-fadez" | "kuiken-group" | "wireless-world";
+  slug: "lawn-fadez" | "kuiken-group" | "bv-accountability";
   title: string;
   shortDescription: string;
   overview: string;
@@ -68,17 +68,21 @@ export const projects: Project[] = [
     caseStudyHref: "/work/kuiken-group",
   },
   {
-    slug: "wireless-world",
-    title: "Wireless World",
+    slug: "bv-accountability",
+    title: "BV Accountability",
     shortDescription:
-      "A retail growth-system framework spanning brand consistency, campaign direction, digital marketing, and customer acquisition.",
-    overview: "Case study in progress.",
-    summary: "Verified project details will be published when the case study is ready.",
-    client: "Wireless World",
+      "A website for an Iowa accounting firm that helps families, farmers, and business owners find the right tax services and contact either office.",
+    overview: "One website for two Iowa offices.",
+    summary:
+      "We designed and built the site around the questions clients bring to BV Accountability. Visitors can explore services by situation, from filing a family return to managing farm expenses. Returning clients can go straight to the portal. We also set up the firm’s email addresses as part of the launch.",
+    client: "BV Accountability",
     timeline: "Not publicly disclosed",
-    deliverables: ["Not publicly disclosed"],
-    services: ["Digital Marketing", "Lead Generation", "Creative Direction"],
-    status: "in-progress",
+    deliverables: ["Website design", "Website development", "Email address setup"],
+    services: ["Web Design", "Web Development"],
+    featuredImage: "/work/bv-desktop.webp",
+    imageAlt: "BV Accountability homepage with tax and accounting services for Remsen and Spencer, Iowa",
+    status: "published",
+    caseStudyHref: "/work/bv-accountability",
   },
 ];
 

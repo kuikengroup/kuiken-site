@@ -1,3 +1,4 @@
+import BVPreview from "../components/sections/BVPreview";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,7 +27,7 @@ function ProjectTags({ project }: { project: Project }) {
       {project.services.map((service) => (
         <span
           key={service}
-          className="rounded-full border border-[#E7DCC1]/10 px-3 py-1.5 text-[8px] uppercase tracking-[0.18em] text-[#E7DCC1]/64"
+          className="rounded-full border border-ink/10 px-3 py-1.5 text-[8px] uppercase tracking-[0.18em] text-ink/72"
         >
           {service}
         </span>
@@ -47,7 +48,7 @@ function FeaturedProject({
   if (!project.featuredImage || !project.imageAlt || !project.caseStudyHref) return null;
 
   return (
-    <article className="border-t border-[#E7DCC1]/10 py-24 sm:py-32 lg:py-44">
+    <article className="border-t border-ink/10 py-24 sm:py-32 lg:py-44">
       <Reveal>
         <Link
           href={project.caseStudyHref}
@@ -55,32 +56,36 @@ function FeaturedProject({
           aria-label={`View ${project.title} case study`}
         >
           <div className={`grid gap-12 lg:grid-cols-[1.24fr_0.76fr] lg:items-end ${reverse ? "lg:grid-cols-[0.76fr_1.24fr]" : ""}`}>
-            <div className={`image-reveal relative min-h-[30rem] overflow-hidden rounded-[2rem] border border-[#E7DCC1]/10 sm:min-h-[42rem] lg:min-h-[48rem] ${reverse ? "lg:order-2" : ""}`}>
-              <Image
-                src={project.featuredImage}
-                alt={project.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 64vw"
-                className="motion-image object-cover group-hover:scale-[1.025]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/40 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 text-[9px] uppercase tracking-[0.24em] text-[#E7DCC1]/60">
-                {project.year ? `${project.year} · ` : ""}Selected project
+            {project.slug === "bv-accountability" ? (
+              <BVPreview />
+            ) : (
+              <div className={`image-reveal relative min-h-[30rem] overflow-hidden rounded-[2rem] border border-ink/10 sm:min-h-[42rem] lg:min-h-[48rem] ${reverse ? "lg:order-2" : ""}`}>
+                <Image
+                  src={project.featuredImage}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 64vw"
+                  className="motion-image object-cover group-hover:scale-[1.025]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 text-[9px] uppercase tracking-[0.24em] text-white">
+                  {project.year ? `${project.year} · ` : ""}Selected project
+                </div>
               </div>
-            </div>
+            )}
 
             <div className={reverse ? "lg:order-1 lg:pr-10" : "lg:pl-6"}>
               <div className="flex items-center gap-4">
-                <span className="text-[10px] font-semibold tracking-[0.28em] text-[#C6A972]">{index}</span>
-                <span className="h-px w-10 bg-[#E7DCC1]/15" />
-                {project.year ? <span className="text-[9px] tracking-[0.2em] text-[#E7DCC1]/60">{project.year}</span> : null}
+                <span className="text-[10px] font-semibold tracking-[0.28em] text-bronze">{index}</span>
+                <span className="h-px w-10 bg-ink/15" />
+                {project.year ? <span className="text-[9px] tracking-[0.2em] text-ink/72">{project.year}</span> : null}
               </div>
-              <h2 className="mt-7 text-[clamp(3.5rem,6.5vw,7.5rem)] font-semibold leading-[0.85] tracking-[-0.07em]">
+              <h2 className={`mt-7 font-semibold leading-[0.92] tracking-[-0.07em] ${project.slug === "bv-accountability" ? "text-[clamp(2.25rem,5.2vw,6rem)]" : "text-[clamp(3.5rem,6.5vw,7.5rem)]"}`}>
                 {project.title}
               </h2>
-              <p className="mt-7 max-w-xl text-sm leading-8 text-[#E7DCC1]/64">{project.shortDescription}</p>
+              <p className="mt-7 max-w-xl text-sm leading-8 text-ink/72">{project.shortDescription}</p>
               <div className="mt-8"><ProjectTags project={project} /></div>
-              <div className="mt-10 inline-flex min-h-11 items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6A972]">
+              <div className="mt-10 inline-flex min-h-11 items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-bronze">
                 View case study
                 <span className="motion-ui group-hover:translate-x-1">→</span>
               </div>
@@ -95,13 +100,13 @@ function FeaturedProject({
 export default function WorkPage() {
   const lawnFadez = getProject("lawn-fadez");
   const kuikenGroup = getProject("kuiken-group");
-  const wirelessWorld = getProject("wireless-world");
+  const bv = getProject("bv-accountability");
   const capabilities = Array.from(new Set(projects.flatMap((project) => project.services)));
 
   return (
-    <div className="min-h-screen overflow-clip bg-[#0D0D0D] text-[#E7DCC1]">
-      <header className="relative isolate overflow-hidden border-b border-[#E7DCC1]/10 pt-36 sm:pt-44 lg:pt-52">
-        <div className="absolute -left-40 top-36 h-[30rem] w-[30rem] rounded-full bg-[#C6A972]/7 blur-[120px]" />
+    <div className="min-h-screen overflow-clip bg-canvas text-ink">
+      <header className="relative isolate overflow-hidden border-b border-ink/10 pt-36 sm:pt-44 lg:pt-52">
+        <div className="absolute -left-40 top-36 h-[30rem] w-[30rem] rounded-full bg-gold/7 blur-[120px]" />
         <Container className="relative pb-28 sm:pb-36 lg:pb-48">
           <Reveal><div className="section-label">Selected work</div></Reveal>
           <Reveal stagger={1}>
@@ -109,12 +114,12 @@ export default function WorkPage() {
               Built to make the value unmistakable.
             </h1>
           </Reveal>
-          <div className="mt-16 grid gap-10 border-t border-[#E7DCC1]/10 pt-8 lg:grid-cols-[0.66fr_1.34fr]">
+          <div className="mt-16 grid gap-10 border-t border-ink/10 pt-8 lg:grid-cols-[0.66fr_1.34fr]">
             <Reveal stagger={2}>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-[#E7DCC1]/60">Strategy · Identity · Digital</span>
+              <span className="text-[9px] uppercase tracking-[0.24em] text-ink/72">Strategy · Identity · Digital</span>
             </Reveal>
             <Reveal stagger={3}>
-              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-[#E7DCC1]/64 sm:text-2xl lg:text-3xl">
+              <p className="max-w-3xl text-balance text-xl leading-[1.45] tracking-[-0.02em] text-ink/72 sm:text-2xl lg:text-3xl">
                 Every engagement starts with the business problem. The identity, website, and marketing system follow from a clearer position—not a decorative trend.
               </p>
             </Reveal>
@@ -125,28 +130,29 @@ export default function WorkPage() {
       <Container>
         <FeaturedProject project={lawnFadez} index="01" />
         <FeaturedProject project={kuikenGroup} index="02" reverse />
+        <FeaturedProject project={bv} index="03" />
       </Container>
 
-      <section className="border-y border-[#E7DCC1]/10 bg-[#111211] py-28 sm:py-36 lg:py-44">
+      <section className="border-y border-ink/10 bg-surface py-28 sm:py-36 lg:py-44">
         <Container>
           <Reveal>
             <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
               <div>
                 <div className="section-label">Selected work list</div>
-                <p className="mt-6 max-w-sm text-sm leading-7 text-[#E7DCC1]/64">A growing portfolio, published when the work and its story are ready.</p>
+                <p className="mt-6 max-w-sm text-sm leading-7 text-ink/72">Browse the case studies by client and service.</p>
               </div>
-              <h2 className="text-balance text-[clamp(3rem,6.5vw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.065em]">Current and forthcoming.</h2>
+              <h2 className="text-balance text-[clamp(3rem,6.5vw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.065em]">Project index.</h2>
             </div>
           </Reveal>
 
-          <div className="mt-20 border-t border-[#E7DCC1]/10 lg:mt-28">
-            {[lawnFadez, kuikenGroup, wirelessWorld].map((project, index) => {
+          <div className="mt-20 border-t border-ink/10 lg:mt-28">
+            {projects.map((project, index) => {
               const content = (
-                <div className="grid gap-6 border-b border-[#E7DCC1]/10 py-9 sm:py-11 lg:grid-cols-[0.2fr_0.8fr_1fr_0.4fr] lg:items-center">
-                  <span className="text-[10px] tracking-[0.25em] text-[#C6A972]">0{index + 1}</span>
+                <div className="grid gap-6 border-b border-ink/10 py-9 sm:py-11 lg:grid-cols-[0.2fr_0.8fr_1fr_0.4fr] lg:items-center">
+                  <span className="text-[10px] tracking-[0.25em] text-bronze">0{index + 1}</span>
                   <h3 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">{project.title}</h3>
                   <div><ProjectTags project={project} /></div>
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#E7DCC1]/60 lg:justify-self-end">
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-ink/72 lg:justify-self-end">
                     {project.status === "published" ? "View case study →" : "Case study in progress"}
                   </span>
                 </div>
@@ -182,10 +188,10 @@ export default function WorkPage() {
                 <Link
                   key={capability}
                   href={`/services#${capability.toLowerCase().replaceAll(" ", "-")}`}
-                  className="premium-focus group flex min-h-24 items-center justify-between border-b border-[#E7DCC1]/10 px-1 py-6 sm:odd:mr-6 sm:even:ml-6"
+                  className="premium-focus group flex min-h-24 items-center justify-between border-b border-ink/10 px-1 py-6 sm:odd:mr-6 sm:even:ml-6"
                 >
-                  <span className="text-sm text-[#E7DCC1]/68">{capability}</span>
-                  <span className="motion-ui text-[#C6A972] group-hover:translate-x-1">→</span>
+                  <span className="text-sm text-ink/74">{capability}</span>
+                  <span className="motion-ui text-bronze group-hover:translate-x-1">→</span>
                 </Link>
               ))}
             </div>

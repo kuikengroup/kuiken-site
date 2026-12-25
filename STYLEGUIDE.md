@@ -10,11 +10,12 @@ Luxury comes from restraint. The site should feel composed and specific—not bu
 
 | Role | Value | Usage |
 | --- | --- | --- |
-| Primary background | `#0D0D0D` | Page canvas and deepest surfaces |
-| Raised card | `#252625` | Select panels and interactive surfaces |
-| Secondary surface | `#171817` | Subtle section and card separation |
-| Accent gold | `#C6A972` | Eyebrows, focus rings, controlled highlights |
-| Primary text | `#E7DCC1` | Headlines and essential content |
+| Primary background | `#FAF8F2` | Page canvas and navigation |
+| Raised card | `#FFFFFF` | Select panels and interactive surfaces |
+| Secondary surface | `#F2EEE5` | Subtle section and card separation |
+| Accent gold | `#C6A972` | Button fills and decorative highlights |
+| Deep gold | `#79591F` | Eyebrows, focus rings and links |
+| Primary text | `#26231F` | Headlines and essential content |
 
 Bright colors and high-saturation gradients are not part of the core Kuiken Group system.
 
@@ -62,7 +63,7 @@ Bright colors and high-saturation gradients are not part of the core Kuiken Grou
 
 ## Accessibility
 
-- Maintain strong contrast against dark surfaces.
+- Maintain strong contrast against light surfaces.
 - Use semantic landmarks, headings, articles, navigation labels, and lists.
 - Preserve minimum practical touch targets on mobile.
 - Forms need visible labels and focus states.

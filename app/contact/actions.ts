@@ -45,7 +45,7 @@ export async function submitInquiry(
     return {
       status: "error",
       message:
-        "Your inquiry could not be sent right now. Your entries are still here—please try again or email brady@kuikengroup.com.",
+        "Your inquiry could not be sent right now. Your entries are still here—please try again or email contact@kuikengroup.com.",
     };
   }
 

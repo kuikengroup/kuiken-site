@@ -42,14 +42,14 @@ const chapters = [
 
 export default function KuikenGroupCaseStudy() {
   const project = getProject("kuiken-group");
-  const nextProject = getProject("lawn-fadez");
+  const nextProject = getProject("bv-accountability");
 
   return (
-    <article className="min-h-screen overflow-clip bg-[#0D0D0D] text-[#E7DCC1]">
+    <article className="min-h-screen overflow-clip bg-canvas text-ink">
       <header className="pt-36 sm:pt-44 lg:pt-52">
         <Container>
           <Reveal>
-            <Link href="/work" className="premium-focus inline-flex min-h-11 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C6A972]">
+            <Link href="/work" className="premium-focus inline-flex min-h-11 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-bronze">
               <span>←</span> All work
             </Link>
           </Reveal>
@@ -63,13 +63,13 @@ export default function KuikenGroupCaseStudy() {
               </div>
             </Reveal>
             <Reveal stagger={2}>
-              <p className="max-w-xl text-base leading-8 text-[#E7DCC1]/58 lg:justify-self-end">
+              <p className="max-w-xl text-base leading-8 text-ink/72 lg:justify-self-end">
                 A principal-led marketing firm shaped around clarity, restraint, and the belief that a strong brand should make a business&apos;s value easier to recognize.
               </p>
             </Reveal>
           </div>
           <Reveal stagger={3}>
-            <div className="mt-16 grid gap-8 border-t border-[#E7DCC1]/10 py-8 sm:grid-cols-3 lg:mt-24">
+            <div className="mt-16 grid gap-8 border-t border-ink/10 py-8 sm:grid-cols-3 lg:mt-24">
               <div><span className="case-meta-label">Client</span><p>Kuiken Group</p></div>
               <div><span className="case-meta-label">Type</span><p>Internal brand platform</p></div>
               <div><span className="case-meta-label">Focus</span><p>Positioning · Identity · Digital</p></div>
@@ -79,7 +79,7 @@ export default function KuikenGroupCaseStudy() {
       </header>
 
       <Reveal>
-        <div className="image-reveal relative aspect-[4/3] w-full overflow-hidden bg-[#171817] lg:aspect-[16/8]">
+        <div className="image-reveal relative aspect-[4/3] w-full overflow-hidden bg-surface lg:aspect-[16/8]">
           <Image src="/work/kuiken-identity-logo-v3.jpg" alt="Kuiken Group identity system with gold-foiled KG marks, stationery, and a tablet" fill priority sizes="100vw" className="object-cover" />
         </div>
       </Reveal>

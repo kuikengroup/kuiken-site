@@ -17,14 +17,14 @@ export default function AnimatedButton({
   className = "",
 }: AnimatedButtonProps) {
   const base =
-    "motion-ui group relative inline-flex items-center justify-center overflow-hidden rounded-full px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A972] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0D0D0D]";
+    "motion-ui group relative inline-flex items-center justify-center overflow-hidden rounded-full px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-canvas";
 
   const styles = {
     primary:
-      "gold-button bg-[#C6A972] text-[#0D0D0D] shadow-[0_12px_35px_rgba(198,169,114,0.18)] hover:-translate-y-0.5 hover:bg-[#D3B987]",
+      "gold-button bg-gold text-ink shadow-[0_12px_35px_rgba(198,169,114,0.18)] hover:-translate-y-0.5 hover:bg-[#D3B987]",
     secondary:
-      "border border-[#C6A972]/35 bg-[#151515]/65 text-[#E7DCC1] backdrop-blur-md hover:-translate-y-0.5 hover:border-[#C6A972] hover:text-[#C6A972]",
-    text: "px-0 text-[#C6A972] hover:text-[#E7DCC1]",
+      "border border-gold/35 bg-surface/65 text-ink backdrop-blur-md hover:-translate-y-0.5 hover:border-gold hover:text-bronze",
+    text: "px-0 text-bronze hover:text-ink",
   };
 
   const content = (

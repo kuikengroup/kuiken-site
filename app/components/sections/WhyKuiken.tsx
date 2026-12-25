@@ -33,14 +33,14 @@ export default function WhyKuiken() {
   return (
     <section
       aria-labelledby="why-kuiken-title"
-      className="border-b border-[#E7DCC1]/10 bg-[#111211] py-28 sm:py-36 lg:py-48"
+      className="border-b border-ink/10 bg-surface py-28 sm:py-36 lg:py-48"
     >
       <Container>
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-[0.58fr_1.42fr] lg:items-end">
             <div>
               <div className="section-label">Why Kuiken Group</div>
-              <p className="mt-6 max-w-sm text-sm leading-7 text-[#E7DCC1]/64">
+              <p className="mt-6 max-w-sm text-sm leading-7 text-ink/72">
                 A focused working model designed to protect clarity, accountability,
                 and the quality of the outcome.
               </p>
@@ -54,17 +54,17 @@ export default function WhyKuiken() {
           </div>
         </Reveal>
 
-        <ol className="mt-20 border-t border-[#E7DCC1]/12 lg:mt-28">
+        <ol className="mt-20 border-t border-ink/12 lg:mt-28">
           {reasons.map((reason, index) => (
             <Reveal key={reason.title} stagger={index}>
-              <li className="grid gap-5 border-b border-[#E7DCC1]/12 py-9 sm:py-11 lg:grid-cols-[0.2fr_0.72fr_1.08fr] lg:items-center">
-                <span className="text-[10px] font-semibold tracking-[0.28em] text-[#C6A972]">
+              <li className="grid gap-5 border-b border-ink/12 py-9 sm:py-11 lg:grid-cols-[0.2fr_0.72fr_1.08fr] lg:items-center">
+                <span className="text-[10px] font-semibold tracking-[0.28em] text-bronze">
                   {reason.number}
                 </span>
                 <h3 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
                   {reason.title}
                 </h3>
-                <p className="max-w-xl text-sm leading-7 text-[#E7DCC1]/64 lg:justify-self-end">
+                <p className="max-w-xl text-sm leading-7 text-ink/72 lg:justify-self-end">
                   {reason.copy}
                 </p>
               </li>

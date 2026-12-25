@@ -15,8 +15,8 @@ export default function CaseStudyGallery({ variant }: CaseStudyGalleryProps) {
   return (
     <section
       aria-label={`${lawn ? "Lawn Fadez" : "Kuiken Group"} project gallery`}
-      className={`border-y border-[#E7DCC1]/10 py-20 sm:py-28 lg:py-36 ${
-        lawn ? "bg-[#111A14]" : "bg-[#111211]"
+      className={`border-y border-ink/10 py-20 sm:py-28 lg:py-36 ${
+        lawn ? "bg-[#eef2e8]" : "bg-surface"
       }`}
     >
       <Container>
@@ -53,7 +53,7 @@ export default function CaseStudyGallery({ variant }: CaseStudyGalleryProps) {
                 className={`flex min-h-72 flex-col justify-between rounded-[2rem] border p-8 ${
                   lawn
                     ? "border-[#D8EFAE]/20 bg-[#D8EFAE] text-[#102016]"
-                    : "border-[#C6A972]/20 bg-[#151615] text-[#E7DCC1]"
+                    : "border-gold/20 bg-surface text-ink"
                 }`}
               >
                 <span className="text-[9px] font-semibold uppercase tracking-[0.24em]">

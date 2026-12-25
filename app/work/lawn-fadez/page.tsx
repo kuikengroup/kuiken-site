@@ -29,11 +29,11 @@ export default function LawnFadezCaseStudy() {
   const nextProject = getProject("kuiken-group");
 
   return (
-    <article className="min-h-screen overflow-clip bg-[#0D0D0D] text-[#E7DCC1]">
+    <article className="min-h-screen overflow-clip bg-canvas text-ink">
       <header className="pt-36 sm:pt-44 lg:pt-52">
         <Container>
           <Reveal>
-            <Link href="/work" className="premium-focus inline-flex min-h-11 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C6A972]">
+            <Link href="/work" className="premium-focus inline-flex min-h-11 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-bronze">
               <span>←</span> All work
             </Link>
           </Reveal>
@@ -47,13 +47,13 @@ export default function LawnFadezCaseStudy() {
               </div>
             </Reveal>
             <Reveal stagger={2}>
-              <p className="max-w-xl text-base leading-8 text-[#E7DCC1]/58 lg:justify-self-end">
+              <p className="max-w-xl text-base leading-8 text-ink/72 lg:justify-self-end">
                 A sharper brand and digital presence for a local lawn-care business built around dependable work, precise finishes, and neighborhood trust.
               </p>
             </Reveal>
           </div>
           <Reveal stagger={3}>
-            <div className="mt-16 grid gap-8 border-t border-[#E7DCC1]/10 py-8 sm:grid-cols-3 lg:mt-24">
+            <div className="mt-16 grid gap-8 border-t border-ink/10 py-8 sm:grid-cols-3 lg:mt-24">
               <div><span className="case-meta-label">Client</span><p>Lawn Fadez</p></div>
               <div><span className="case-meta-label">Market</span><p>Le Mars, Iowa</p></div>
               <div><span className="case-meta-label">Focus</span><p>Brand · Web · Growth</p></div>
